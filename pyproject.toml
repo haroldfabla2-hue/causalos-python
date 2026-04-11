@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causal-os"
+version = "0.1.0"
+description = "Causal memory for AI agents"
+readme = "README.md"
+authors = [{ name = "Palguna", email = "palguna@causalos.xyz" }]
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "networkx>=3.0",
+    "rich>=13.0",
+    "ksuid>=0.0.0",
+    "onnxruntime>=1.15.0",
+    "numpy>=1.24.0",
+    "typing-extensions>=4.0",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.2"]
+langgraph = ["langgraph>=0.1"]
+crewai = ["crewai>=0.1"]
+all = [
+    "langchain-core>=0.2",
+    "langgraph>=0.1",
+    "crewai>=0.1"
+]
+
+[project.scripts]
+causal-os = "causal_memory.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["causal_memory*"]
