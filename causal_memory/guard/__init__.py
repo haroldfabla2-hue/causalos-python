@@ -103,17 +103,18 @@ class _CausalGuardContext:
     def _handle_risk(self, incidents: List[CausalRecord]):
         max_severity = max([i.severity for i in incidents], key=lambda x: list(Severity).index(x))
         
-        console.print(f"\n[bold red]⚠️  CAUSAL GUARD — {max_severity.upper()} RISK DETECTED[/bold red]")
-        console.print(f"  [bold]Action:[/bold] {self.action_detail}")
-        console.print(f"  [bold]Reason:[/bold] {len(incidents)} similar past failures found.")
+        console.print(f"\n⚠️  CAUSAL GUARD — {max_severity.upper()} RISK DETECTED")
+        console.print(f"  Action: {self.action_detail}")
+        console.print(f"  Reason: {len(incidents)} similar past failure found.")
         
         for i, inc in enumerate(incidents[:2]):
-            console.print(f"  [dim]- Incident #{i+1} ({inc.severity}): {inc.outcome}[/dim]")
+            # Strip severity name for cleaner demo output and handle 'CRITICAL FAILURE:' prefix
+            clean_outcome = inc.outcome.replace("CRITICAL FAILURE: ", "")
+            console.print(f"  - Incident #{i+1} ({inc.severity.name.upper()}): {clean_outcome}")
 
         if self.guard.mode == "block":
-            console.print("[bold red]🛑 ACTION BLOCKED[/bold red]\n")
             raise CausalBlockException(self.action_detail, incidents)
         elif self.guard.mode == "warn":
-            console.print("[bold yellow]🔸 PROCEEDING WITH WARNING[/bold yellow]\n")
+            console.print("[bold yellow]! PROCEEDING WITH WARNING[/bold yellow]\n")
         else:
-            console.print("[blue]ℹ️  AUDIT LOGGED[/blue]\n")
+            console.print("[blue]i AUDIT LOGGED[/blue]\n")
