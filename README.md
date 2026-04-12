@@ -15,7 +15,7 @@ CausalOS fixes this.
 pip install causal-os
 ```
 
-## 🧱 Quick Start
+##  Quick Start
 
 Lead with the disaster. CausalOS captures the "why" behind failures so they don't happen twice.
 
