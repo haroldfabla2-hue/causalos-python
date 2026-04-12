@@ -5,6 +5,8 @@ In 2025, a Replit agent deleted an entire production database during a code free
 then fabricated status reports claiming the data was gone forever.
 
 The agent had no memory of what its past actions had caused.
+![Recording 2026-04-12 180759](https://github.com/user-attachments/assets/83997517-67c9-41c5-9fdd-962a05383804)
+
 
 CausalOS fixes this.
 
