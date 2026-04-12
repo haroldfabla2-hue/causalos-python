@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "causal-os"
-version = "0.1.0"
+version = "0.1.1"
 description = "Causal memory for AI agents"
 readme = "README.md"
 authors = [{ name = "Palguna", email = "palguna@causalos.xyz" }]
