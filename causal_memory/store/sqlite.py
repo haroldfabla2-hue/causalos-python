@@ -81,7 +81,7 @@ class SQLiteStore(BaseStore):
                 return self._row_to_record(row)
         return None
 
-    def search_records(self, agent_id: Optional[str] = None, pool_id: Optional[str] = None, limit: int = 100) -> List[CausalRecord]:
+    def search_records(self, agent_id: Optional[str] = None, pool_id: Optional[str] = None, session_id: Optional[str] = None, limit: int = 100) -> List[CausalRecord]:
         query = "SELECT * FROM records"
         params = []
         where_clauses = []
@@ -91,6 +91,9 @@ class SQLiteStore(BaseStore):
         if pool_id:
             where_clauses.append("pool_id = ?")
             params.append(pool_id)
+        if session_id:
+            where_clauses.append("session_id = ?")
+            params.append(session_id)
         
         if where_clauses:
             query += " WHERE " + " AND ".join(where_clauses)

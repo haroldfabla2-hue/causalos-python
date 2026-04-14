@@ -119,3 +119,17 @@ class CausalMemory:
                 logger.warning(f"⚠️ CausalMemory failed to append downstream: {e}")
             else:
                 raise e
+
+    def graph(self, session_id: Optional[str] = None, limit: int = 100) -> List[CausalRecord]:
+        try:
+            return self.store.search_records(
+                agent_id=None if self.shared else self.agent_id,
+                pool_id=self.pool_id,
+                session_id=session_id,
+                limit=limit
+            )
+        except Exception as e:
+            if self.fail_safe:
+                logger.warning(f"⚠️ CausalMemory failed to fetch graph: {e}")
+                return []
+            raise e

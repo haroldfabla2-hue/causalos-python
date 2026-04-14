@@ -22,12 +22,20 @@ def main():
     view_parser.add_argument("--db", type=str, default="causal.db", help="Path to causal database.")
     view_parser.add_argument("--agent", type=str, help="Filter by agent_id.")
 
+    # Command: serve
+    serve_parser = subparsers.add_parser("serve", help="Start a local FastAPI REST server.")
+    serve_parser.add_argument("--port", type=int, default=7433, help="Port to run the server on.")
+    serve_parser.add_argument("--host", type=str, default="localhost", help="Host to bind the server to.")
+    serve_parser.add_argument("--db", type=str, default="causal.db", help="Path to causal database.")
+
     args = parser.parse_args()
 
     if args.command == "recall":
         do_recall(args)
     elif args.command == "view":
         do_view(args)
+    elif args.command == "serve":
+        do_serve(args)
     else:
         parser.print_help()
 
@@ -92,6 +100,10 @@ def do_view(args):
                 node.add(f"[bold yellow]↳ Downstream:[/bold yellow] {de.description} ([dim]{de.severity}[/dim])")
 
     console.print(tree)
+
+def do_serve(args):
+    from .serve import run_server
+    run_server(host=args.host, port=args.port, db=args.db)
 
 if __name__ == "__main__":
     main()

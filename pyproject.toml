@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "causal-os"
-version = "0.1.1"
+version = "0.1.2"
 description = "Causal memory for AI agents"
 readme = "README.md"
 authors = [{ name = "Palguna", email = "palguna@causalos.xyz" }]
@@ -24,6 +24,7 @@ dependencies = [
 langchain = ["langchain-core>=0.2"]
 langgraph = ["langgraph>=0.1"]
 crewai = ["crewai>=0.1"]
+serve = ["fastapi>=0.100.0", "uvicorn>=0.20.0"]
 all = [
     "langchain-core>=0.2",
     "langgraph>=0.1",
