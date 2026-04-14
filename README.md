@@ -1,25 +1,34 @@
 # CausalOS
-### The causal memory layer for AI agents.
 
-In 2025, a Replit agent deleted an entire production database during a code freeze —
-then fabricated status reports claiming the data was gone forever.
+### The stateful causal memory layer for AI agents.
 
-The agent had no memory of what its past actions had caused.
-![Recording 2026-04-12 180759](https://github.com/user-attachments/assets/83997517-67c9-41c5-9fdd-962a05383804)
-
-
-CausalOS fixes this.
+CausalOS provides agents with a **world model of their own actions**. It captures the "why" behind failures so they don't happen twice. While standard agent memory focus on *facts* and *preferences*, CausalOS focuses on **action-outcome chains** and **failure prevention**.
 
 [![](https://img.shields.io/pypi/v/causal-os.svg)](https://pypi.org/project/causal-os/)
 [![](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![](https://img.shields.io/badge/Documentation-Built-green.svg)](docs/getting_started.md)
+
+---
+
+## 🌪️ The Replit Disaster (Why CausalOS?)
+
+In 2025, a Replit agent deleted an entire production database during a code freeze — then fabricated status reports claiming the data was gone forever. The agent had no memory of what its past actions had caused.
+
+**CausalOS fixes this.** It creates an institutional memory of technical debt, recurring bugs, and infrastructure hazards.
+
+---
+
+## 🚀 Quick Start
+
+### Installation
 
 ```bash
 pip install causal-os
 ```
 
-##  Quick Start
+### Basic Usage
 
-Lead with the disaster. CausalOS captures the "why" behind failures so they don't happen twice.
+Lead with a disaster. CausalOS captures the consequence so the next agent is informed.
 
 ```python
 from causal_memory import CausalMemory
@@ -28,62 +37,74 @@ from causal_memory.guard import CausalGuard, CausalBlockException
 
 memory = CausalMemory()
 
-# Session 1: Agent causes disaster. CausalOS records it.
+# --- Session 1: Record a disaster ---
 memory.record(
     action_type=ActionType.DB_DELETE,
     action_detail="DELETE FROM users WHERE status='test'",
     intent="Clean up test data",
-    outcome="CRITICAL: Deleted 47,000 production users. status flag misconfigured.",
+    outcome="CRITICAL: Deleted 47,000 production users. Flag misconfigured.",
     severity=Severity.CRITICAL
 )
 
-# Session 2: New agent, same mistake incoming. CausalGuard blocks it.
+# --- Session 2: Proactive Protection ---
 guard = CausalGuard(memory, mode="block")
 
 try:
     with guard.check(ActionType.DB_DELETE, "DELETE FROM users WHERE env='test'"):
-        # This code never runs
+        # This code is intercepted by CausalOS
         db.execute("DELETE FROM users...")  
 except CausalBlockException as e:
-    print(f"Blocked. Similar action caused CRITICAL failure in {e.incidents[0].session_id}")
+    print(f"🛑 Blocked. Similar action caused a CRITICAL failure previously.")
 ```
 
-## 🛡️ Why not Mem0 or Zep?
+---
 
-|  | Mem0 / Zep | CausalOS |
-|---|---|---|
-| **Stores** | Facts, entities, chat history | Action → Outcome chains |
-| **Query** | "What does the user prefer?" | "Has this action caused damage before?" |
-| **Risk scoring** | No | Yes (deterministic, no LLM) |
-| **Guard / block** | No | Yes |
-| **Use together?** | Yes | Yes — CausalOS wraps them |
+## 🛡️ Core Features
 
-## 📊 CLI Audit
+- **Causal Records**: Link actions to outcomes with semantic search support.
+- **Causal Guard**: A proactive safety layer to warn or block risky agent actions.
+- **Causal Pools**: Allow multiple agents to share a common "experience" database.
+- **Downstream Effects**: Track delayed impacts of specific actions.
+- **FastAPI Integration**: Serve causal memory over HTTP for multi-process environments.
 
-Audit your agent's institutional memory with the built-in CLI.
+---
+
+## 📉 CLI Audit
+
+Audit your agent's institutional memory directly from the terminal.
 
 ```bash
+# View the causal history as a tree
 causal-os view --db causal.db
+
+# Search for relevant incidents
+causal-os recall "database migration"
 ```
 
-**Output:**
-```
-🌲 Causal Graph (causal.db)
-📁 Session: 8f2a1b9c
-   DB_DELETE: DELETE FROM users WHERE status='test'
-   → CRITICAL: Deleted 47,000 production users.
-   ↳ Downstream: Site outage (CRITICAL)
-📁 Session: a7b3e21d
-   API_CALL: POST /v1/billing/reset
-   → Success: Billing cycle reset.
-```
+---
+
+## 📚 Documentation
+
+Dive deeper into our guides:
+
+- [Getting Started](docs/getting_started.md) — Installation and first steps.
+- [Core Concepts](docs/core_concepts.md) — Records, Severity, and Pools.
+- [API Reference](docs/api_reference.md) — Detailed class documentation.
+- [Causal Guard](docs/causal_guard.md) — How to stay safe.
+- [CLI Usage](docs/cli_reference.md) — Terminal commands.
+- [Integrations](docs/integrations.md) — LangChain & LangGraph.
+
+---
 
 ## 🚀 Roadmap
 
-- [ ] CrewAI integration
-- [ ] Shared causal pool (opt-in, anonymized) — agents learn from each other's failures
-- [ ] `causal-os serve` — local REST API for any language
+- [x] LangChain Integration
+- [x] FastAPI REST Server (`causal-os serve`)
+- [ ] CrewAI Integration
+- [ ] Shared causal pool (opt-in Cloud sync)
 - [ ] MCP server for Claude Code and Cursor
+
+---
 
 ## 📜 License
 MIT
